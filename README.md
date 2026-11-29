@@ -46,6 +46,7 @@ src/
 │           ├── index.tsx        # Propsの型定義とコンポーネント本体
 │           └── index.module.css # Button専用のスタイル
 ├── constants/           # サイトに掲載するデータ
+│   ├── event.ts         # 開催日・会場などイベントの情報
 │   ├── sideEventList.ts # sideEvents.jsonをschemaで検証して読み込む
 │   └── sideEvents.json  # サイドイベントのデータ
 ├── layouts/             # 各ページで使う共通レイアウト
