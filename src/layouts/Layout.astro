@@ -15,7 +15,7 @@ import {
 type Props = { page: Page };
 
 const meta = buildPageMeta(Astro.props.page, {
-  site: Astro.site ?? Astro.url,
+  site: import.meta.env.DEV ? Astro.url : (Astro.site ?? Astro.url),
   base: import.meta.env.BASE_URL,
   pathname: Astro.url.pathname,
 });
