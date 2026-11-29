@@ -146,6 +146,8 @@ issueは誰でも起票できるため、自動で作られたPRは必ず内容�
 
 ページごとのタイトル・説明文・OGP画像は `src/utils/pageMeta.ts` の表で定義し、各ページは `Layout` の `page` でどのページかを指定します。ページを追加するときは、表に項目を足してください。
 
+### OGP画像の作り方
+
 OGP画像（1200×630px）は `public/ogp/` に置きます。
 
 画像は、ロゴの右に年などの文字列を入れる前のベース画像（`scripts/ogp-label/assets/`）に、スクリプトで文字列を書き込んで作ります。実行にはImageMagick（`magick` または `convert`）が必要です。
@@ -162,3 +164,9 @@ node scripts/ogp-label/index.ts \
 サイドイベント用は `--input` と `--output` のファイル名を `side-events.png` に、`--layout` を `side-events` にします。文字列が長くて画像からはみ出す場合は、エラーになります。
 
 フォントのOutfitは、SIL Open Font License（`scripts/ogp-label/assets/OFL.txt`）で配布されているものです。
+
+### 公開URLの切り替え
+
+canonical・OGP・構造化データのURLは、ビルド時の環境変数 `SITE_URL`（サイトのオリジン）と `BASE_PATH`（配信するサブパス）から組み立てます。未指定のときは `https://tskaigi.org` と `/` になります。
+
+回ごとの独自ドメイン（例：`https://2027.tskaigi.org`）で公開するときは、`.github/workflows/deploy.yml` のビルドで `SITE_URL` にそのオリジンを指定し、ルートで配信するなら `BASE_PATH` の指定を外してください。ドメインが有効になる前に切り替えると、OGP画像のURLが開けなくなります。
