@@ -1,3 +1,5 @@
+export type IsoDate = `${number}-${number}-${number}`;
+
 export const EVENT = {
   name: "TSKaigi 2027",
   dates: ["2027-05-21", "2027-05-22"],
@@ -13,7 +15,7 @@ export const EVENT = {
   },
 } as const satisfies {
   name: string;
-  dates: readonly [string, ...string[]];
+  dates: readonly [IsoDate, ...IsoDate[]];
   startAt: string;
   venue: {
     name: string;
