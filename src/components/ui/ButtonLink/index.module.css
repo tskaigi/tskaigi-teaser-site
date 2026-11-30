@@ -1,10 +1,11 @@
 .button {
+  box-sizing: border-box;
+  display: inline-block;
   width: 280px;
   padding: 18px;
   background-color: var(--color-primary);
   color: white;
   font-size: 0.8rem;
-  border: none;
+  text-align: center;
   border-radius: 99999px;
-  cursor: pointer;
 }
