@@ -1,4 +1,4 @@
 export const formatMonthDay = (date: string): string => {
-  const [, month, day] = date.split("-").map(Number);
+  const { month, day } = Temporal.PlainDate.from(date);
   return `${month}/${day}`;
 };
