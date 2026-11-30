@@ -27,7 +27,7 @@ body {
 }
 
 body {
-  font-family: "Noto Sans JP", sans-serif;
+  font-family: var(--font-noto-sans-jp), sans-serif;
   color: var(--color-text);
   background-color: var(--color-background);
   font-weight: 300;
