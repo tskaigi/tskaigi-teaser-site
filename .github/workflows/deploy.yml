@@ -44,7 +44,7 @@ jobs:
 
       - run: pnpm build
         env:
-          BASE_PATH: /${{ github.event.repository.name }}
+          SITE_URL: https://2027.tskaigi.org
 
       - uses: JamesIves/github-pages-deploy-action@v4
         with:
