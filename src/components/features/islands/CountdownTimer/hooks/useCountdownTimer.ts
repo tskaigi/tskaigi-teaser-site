@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
+import { EVENT } from "../../../../../constants/event";
 import type { TimeUnit } from "../types/TimeUnit";
 import { calcRemainingTime } from "../util/calcRemainingTime";
 
-const targetTime = Date.parse("2027-05-21T00:00:00+09:00");
+const targetTime = Date.parse(EVENT.startAt);
 
 export const useCountdownTimer = () => {
   const [timeLeft, setTimeLeft] = useState<Record<TimeUnit["key"], number>>({

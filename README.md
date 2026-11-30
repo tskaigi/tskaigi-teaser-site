@@ -8,6 +8,7 @@
 - [開発の始め方](#開発の始め方)
 - [テスト方針](#テスト方針)
 - [サイドイベントの追加](#サイドイベントの追加)
+- [ページのmeta情報とOGP画像](#ページのmeta情報とogp画像)
 
 ## 概要
 
@@ -45,6 +46,7 @@ src/
 │           ├── index.tsx        # Propsの型定義とコンポーネント本体
 │           └── index.module.css # Button専用のスタイル
 ├── constants/           # サイトに掲載するデータ
+│   ├── event.ts         # 開催日・会場などイベントの情報
 │   ├── sideEventList.ts # sideEvents.jsonをschemaで検証して読み込む
 │   └── sideEvents.json  # サイドイベントのデータ
 ├── layouts/             # 各ページで使う共通レイアウト
@@ -57,8 +59,11 @@ src/
 ├── styles/              # カラーパレットや文字設定などの共通CSS
 └── utils/               # UIに依存しない純粋な関数（*.test.tsで単体テスト）
 public/                  # faviconなど、そのまま配信する静的ファイル
+└── ogp/                 # ページごとのOGP画像
 scripts/
-└── add-side-event/      # issueからサイドイベントを追加するスクリプト（GitHub Actionsで実行）
+├── add-side-event/      # issueからサイドイベントを追加するスクリプト（GitHub Actionsで実行）
+└── ogp-label/           # OGP画像に年などの文字列を書き込むスクリプト
+    └── assets/          # 文字列を入れる前のベース画像とフォント
 .github/
 ├── ISSUE_TEMPLATE/
 │   └── side-event.yml   # サイドイベント追加用のissueフォーム
@@ -136,3 +141,32 @@ issueは誰でも起票できるため、自動で作られたPRは必ず内容�
 - Settings → Actions → General → Workflow permissionsで「Allow GitHub Actions to create and approve pull requests」を有効にしてください。無効のままだとPRを作成できません。
 - `GITHUB_TOKEN` で作成したPRでは、CIなど他のワークフローが動きません。CIを動かしたい場合は、対象リポジトリのContentsとPull requestsにRead and write権限を持つfine-grained PATを、Actionsのシークレット `SIDE_EVENT_PR_TOKEN` として登録してください（登録されていればそちらを使います）。
 - issueを編集するとPRの内容が差し替わるため、ブランチ保護で「Dismiss stale pull request approvals when new commits are pushed」を有効にしておくことをおすすめします。
+
+## ページのmeta情報とOGP画像
+
+ページごとのタイトル・説明文・OGP画像は `src/utils/pageMeta.ts` の表で定義し、各ページは `Layout` の `page` でどのページかを指定します。ページを追加するときは、表に項目を足してください。
+
+### OGP画像の作り方
+
+OGP画像（1200×630px）は `public/ogp/` に置きます。
+
+画像は、ロゴの右に年などの文字列を入れる前のベース画像（`scripts/ogp-label/assets/`）に、スクリプトで文字列を書き込んで作ります。実行にはImageMagick（`magick` または `convert`）が必要です。
+
+```sh
+node scripts/ogp-label/index.ts \
+  --input scripts/ogp-label/assets/top.png \
+  --output public/ogp/top.png \
+  --text 2027 \
+  --layout top \
+  --font scripts/ogp-label/assets/Outfit-SemiBold.ttf
+```
+
+サイドイベント用は `--input` と `--output` のファイル名を `side-events.png` に、`--layout` を `side-events` にします。文字列が長くて画像からはみ出す場合は、エラーになります。
+
+フォントのOutfitは、SIL Open Font License（`scripts/ogp-label/assets/OFL.txt`）で配布されているものです。
+
+### 公開URLの切り替え
+
+canonical・OGP・構造化データのURLは、ビルド時の環境変数 `SITE_URL`（サイトのオリジン）と `BASE_PATH`（配信するサブパス）から組み立てます。未指定のときは `https://tskaigi.org` と `/` になります。
+
+回ごとの独自ドメイン（例：`https://2027.tskaigi.org`）で公開するときは、`.github/workflows/deploy.yml` のビルドで `SITE_URL` にそのオリジンを指定し、ルートで配信するなら `BASE_PATH` の指定を外してください。ドメインが有効になる前に切り替えると、OGP画像のURLが開けなくなります。
