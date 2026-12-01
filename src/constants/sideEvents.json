@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "date": "2026-12-01",
+    "name": "テストイベント",
+    "link": "https://s0gg.net/",
+    "thumbnail": "https://github.com/s0gg.png",
+    "detail": "これはテストイベントですよ",
+    "sponsors": ["なし"],
+    "finishedAt": "2026-12-02T00:00:00+09:00"
+  }
+]
