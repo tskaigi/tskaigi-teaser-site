@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "date": "2026-12-21",
+    "name": "TSKaigi Mashup #6 × 五反田.ts｜初登壇歓迎！忘年LT会",
+    "link": "https://tskaigi.connpass.com/event/414192/",
+    "thumbnail": "https://media.connpass.com/thumbs/34/dd/34dd2fba6923f8003bb84d557121b061.png",
+    "detail": "五反田.tsとの共催で、「any」をテーマにしたTypeScriptの忘年LT会です。\n最近試したライブラリ、ようやく読み解けた型エラー、今年いちばんハマった実装など、TypeScriptに関するさまざまな話題を気軽に共有し、交流を楽しめるイベントです。\n初めて登壇する方や、TypeScriptについて語り合いたい方、他のエンジニアとの交流を楽しみたい方におすすめです。聴くだけの参加も大歓迎です！",
+    "tags": ["勉強会", "LT会", "忘年会"],
+    "sponsors": ["BEENOS株式会社"],
+    "finishedAt": "2026-12-21T21:30:00+09:00"
+  }
+]
