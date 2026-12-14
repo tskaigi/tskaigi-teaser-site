@@ -20,17 +20,17 @@ jobs:
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           # contents: write のトークンを依存パッケージのコードから使わせない
           persist-credentials: false
 
-      - uses: pnpm/action-setup@v6
+      - uses: pnpm/action-setup@v6.1.1
         if: github.event.action != 'closed'
         with:
           version: 12
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7.2.0
         if: github.event.action != 'closed'
         with:
           node-version: 26
@@ -46,7 +46,7 @@ jobs:
           NOINDEX: true
 
       # opened / synchronize で配置，closed で削除し，PR に URL をコメントする
-      - uses: rossjrw/pr-preview-action@v1
+      - uses: rossjrw/pr-preview-action@v1.8.2
         with:
           source-dir: ./dist/
           preview-branch: gh-pages
