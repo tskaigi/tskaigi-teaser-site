@@ -1,11 +1,11 @@
 ---
 import { Image } from "astro:assets";
 import { withBase } from "../../../utils/url";
-import tsKaigiImage from "../../../assets/TSKaigi.png";
+import logo from "../../../assets/logo.svg";
 ---
 
 <header>
-  <Image src={tsKaigiImage} alt={"TSKaigiロゴ画像"} height={31} />
+  <Image src={logo} alt="TSKaigiロゴ画像" height={28} loading="eager" />
   <ul>
     <li>
       <a href={withBase("/side-events/")}>サイドイベント</a>
