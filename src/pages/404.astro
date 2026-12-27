@@ -4,6 +4,23 @@ import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout page="not-found">
-  <h1>this is 404 error page</h1>
-  <a href={withBase("/")}>back to home</a>
+  <main>
+    <h1>this is 404 error page</h1>
+    <a href={withBase("/")}>ホームに戻る</a>
+  </main>
 </Layout>
+
+<style>
+  main {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    gap: 1rem;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+</style>
